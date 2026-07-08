@@ -122,23 +122,25 @@ function Project() {
               <FaReact />
             </div>
 
-            <h3>Food Ordering Website</h3>
+            <h3>Food Recipe Finder</h3>
 
             <p>
-              A responsive food ordering application with category filtering,
-              cart functionality and a clean user interface.
+              A modern and responsive web application that helps users discover recipes from around the world. Users can search recipes by name, browse categories, view detailed cooking instructions, and save their favorite recipes for quick access. The application integrates a live recipe API to provide real-time data and offers a clean, user-friendly interface with dark mode support for an enhanced user experience..
             </p>
 
             <div className="tech-stack">
               <span>React</span>
               <span>Bootstrap</span>
               <span>JavaScript</span>
+              <span>Axios</span>
+              <span>Context API</span>
+            <span>TheMealDB API</span>
             </div>
 
             <div className="project-buttons">
 
               <a
-                href="https://github.com/yourusername/food-ordering"
+                href="https://github.com/mohitetanvi06-ai/food-recipe-finder"
                 target="_blank"
                 rel="noreferrer"
                 className="project-btn github-btn"
@@ -148,7 +150,7 @@ function Project() {
               </a>
 
               <a
-                href="https://food-order-demo.vercel.app"
+                href="https://food-recipe-finder-gamma.vercel.app/"
                 target="_blank"
                 rel="noreferrer"
                 className="project-btn demo-btn"
