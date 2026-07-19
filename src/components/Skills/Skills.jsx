@@ -23,8 +23,8 @@ function Skills() {
           <div className="skill-grid">
 
             <div className="skill-card">Java</div>
-            <div className="skill-card">C</div>
-            <div className="skill-card">C++</div>
+            <div className="skill-card">HTML5</div>
+            <div className="skill-card">CSS3</div>
             <div className="skill-card">JavaScript</div>
 
           </div>
@@ -40,9 +40,9 @@ function Skills() {
           <div className="skill-grid">
 
             <div className="skill-card">React.js</div>
-            <div className="skill-card">Bootstrap</div>
-            <div className="skill-card">HTML5</div>
-            <div className="skill-card">CSS3</div>
+            <div className="skill-card">Bootstrap5</div>
+            <div className="skill-card">Chart.js</div>
+            <div className="skill-card">Axios</div>
 
           </div>
 
@@ -57,7 +57,7 @@ function Skills() {
           <div className="skill-grid">
 
             <div className="skill-card">MySQL</div>
-            <div className="skill-card">SQL</div>
+            <div className="skill-card">MongoDB</div>
 
           </div>
 

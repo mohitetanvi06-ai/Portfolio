@@ -33,8 +33,9 @@ function Education() {
 
               <h4>Savitribai Phule Pune University</h4>
 
+              {/* <h5>NESGI College of Engineering, Pune</h5> */}
               <p>
-                Current CGPA: <strong>8.85</strong>
+                CGPA: <strong>7.60/10 </strong> |  Final Year SGPA:<strong>9.25/10</strong>
               </p>
 
             </div>

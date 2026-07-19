@@ -75,23 +75,25 @@ function Project() {
               <FaReact />
             </div>
 
-            <h3>Weather Dashboard</h3>
+            <h3>QR-Based Patient Medication Management System</h3>
 
             <p>
-              Developed a responsive Weather Dashboard that provides real-time weather updates, forecasts, and key weather metrics for any location using a weather API, with an intuitive and user-friendly interface.
+              A full-stack healthcare application that streamlines prescription management through QR code technology. The system enables healthcare professionals to securely generate and verify digital prescriptions, allowing instant access to patient medication records by scanning a unique QR code. It minimizes manual paperwork, reduces medication errors,add reminder to take medicine on time and improves the efficiency of patient care with a secure and intuitive interface.
             </p>
 
             <div className="tech-stack">
               <span>React</span>
-              <span>OpenWeatherMap API</span>
-              <span>HTTP Client: Axios</span>
-              <span>JavaScript</span>
+              <span>SpringBoot</span>
+              <span>Java </span>
+              <span>MySQL</span>
+              <span>REST API</span>
+              <span>Bootstrap,HTML5,CSS3,JavaScript</span>
             </div>
 
             <div className="project-buttons">
 
               <a
-                href="https://github.com/mohitetanvi06-ai/Weather-Dashboard"
+                href="https://github.com/mohitetanvi06-ai/healthcareMediQR"
                 target="_blank"
                 rel="noreferrer"
                 className="project-btn github-btn"
@@ -101,7 +103,7 @@ function Project() {
               </a>
 
               <a
-                href="https://weather-dashboard-app-liart.vercel.app/"
+                href="https://healthcare-medi-qr.vercel.app/"
                 target="_blank"
                 rel="noreferrer"
                 className="project-btn demo-btn"
