@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./Contact.css";
 import {
   FaEnvelope,
@@ -9,6 +10,53 @@ import {
 } from "react-icons/fa";
 
 function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState("idle"); // idle, submitting, success, error
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("submitting");
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/mohitetanvi06@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify({
+          Name: formData.name,
+          Email: formData.email,
+          Subject: formData.subject,
+          Message: formData.message,
+          _subject: `New Portfolio Message: ${formData.subject}`
+        }),
+      });
+
+      const data = await response.json();
+      if (response.ok || data.success === "true") {
+        setStatus("success");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      console.error("Error submitting contact form:", error);
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="contact">
       <div className="container">
@@ -80,37 +128,69 @@ function Contact() {
 
           <div className="contact-form">
 
-            <form>
+            {status === "success" && (
+              <div className="alert alert-success d-flex align-items-center mb-4" role="alert">
+                <div>
+                  <strong>Success!</strong> Your message has been sent. Please check your inbox for a verification email if this is your first time.
+                </div>
+              </div>
+            )}
+
+            {status === "error" && (
+              <div className="alert alert-danger d-flex align-items-center mb-4" role="alert">
+                <div>
+                  <strong>Error!</strong> Failed to send the message. Please try again.
+                </div>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
 
               <input
                 type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 placeholder="Your Name"
                 required
+                disabled={status === "submitting"}
               />
 
               <input
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Your Email"
                 required
+                disabled={status === "submitting"}
               />
 
               <input
                 type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
                 placeholder="Subject"
                 required
+                disabled={status === "submitting"}
               />
 
               <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 rows="6"
                 placeholder="Your Message"
                 required
+                disabled={status === "submitting"}
               ></textarea>
 
-              <button type="submit">
+              <button type="submit" disabled={status === "submitting"}>
 
                 <FaPaperPlane />
 
-                Send Message
+                {status === "submitting" ? "Sending..." : "Send Message"}
 
               </button>
 
